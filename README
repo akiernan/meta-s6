@@ -26,7 +26,8 @@ Contents
     s6-rc database on package install (via postinst, or a postinst
     intercept at image construction time).
 
-  * bbappends (enabled dynamically against openembedded-core) adding
+  * bbappends under dynamic-recipes/<layer>, which load only when that
+    layer is present, adding
     s6-rc service definitions for common daemons: bluez5, connman,
     dbus, openssh, wpa-supplicant and eudev, plus initscripts and
     sysvinit-inittab integration.
@@ -35,7 +36,11 @@ Dependencies
 ============
 
   URI: https://git.openembedded.org/openembedded-core
-  branch: wrynose
+  branch: master
+
+This branch follows master, and needs master's bitbake for its
+layer.conf format. The wrynose branch carries the layer for the wrynose
+release.
 
 Usage
 =====
@@ -101,8 +106,8 @@ poky distro and the Yocto Project's prebuilt sstate mirror:
 
   bitbake-setup init https://raw.githubusercontent.com/akiernan/meta-s6/main/meta-s6-qemu-master.conf.json
 
-Development follows master; build the wrynose configuration instead to
-check the layer against the release.
+Development follows master; the wrynose configuration builds the
+layer's wrynose branch against the release.
 
 Choose a configuration when prompted (or pass it on the command line):
 each qemu machine is available with either of the layer's init flavours,

@@ -42,7 +42,7 @@
                         "uri": "https://github.com/akiernan/meta-s6"
                     }
                 },
-                "rev": "main"
+                "rev": "wrynose"
             },
             "path": "meta-s6"
         },

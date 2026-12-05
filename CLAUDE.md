@@ -40,8 +40,8 @@ including the TOML convention, which is local to this layer and not something
 any skarnet tool knows about. Bare s6-rc source definition directories are
 equally valid and can be mixed with the TOML freely.
 
-Bbappends live under `bbappends/<collection>/` and are wired up with
-`BBFILES_DYNAMIC`, so they are inert unless that layer is present. Each one is
+Bbappends live under `dynamic-recipes/<layername>/`, which bitbake loads only
+when that layer is present. Each one is
 a gate that requires a `_s6-rc.inc` holding the actual content, so a build
 which is not using s6-rc sees an empty append and unchanged signatures.
 `FILESEXTRAPATHS` is the exception that stays in the bbappend, because
